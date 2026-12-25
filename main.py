@@ -1,21 +1,19 @@
-"""Write the phone's one-line excuse for dying at 1% battery."""
+"""Phone at 1%: write the dying phone's one-line excuse to /output/entry.txt."""
 
 import os
 
 LINE = (
-    "I didn't die at 1% \u2014 I heroically conserved just enough power "
-    "to display this excuse, which is more follow-through than you've "
-    "shown any charger all week."
+    "I spent my last 1% proving I was right in the group chat. "
+    "Tell the charger I regret nothing—except opening the flashlight."
 )
 
 
 def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+    assert len(LINE) <= 140, len(LINE)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as handle:
         handle.write(LINE + "\n")
-    os.chmod(path, 0o644)
+    print(LINE)
 
 
 if __name__ == "__main__":
