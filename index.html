@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone at 1%: The Funniest Excuse</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+    font-family: ui-rounded, system-ui, -apple-system, Segoe UI, sans-serif;
+    color:#fff7e8; background:radial-gradient(900px 600px at 20% 10%, #5b2a86, transparent),
+    radial-gradient(800px 500px at 85% 90%, #b23a48, transparent), #171021; }
+  main { width:min(960px,100%); display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center; }
+  @media (max-width:760px){ main{grid-template-columns:1fr} }
+  .kicker { letter-spacing:.18em; text-transform:uppercase; color:#ffb3c1; font-weight:800; font-size:.8rem; }
+  h1 { font-size:clamp(2.6rem,7vw,5.2rem); line-height:.95; margin:.35rem 0 1rem; }
+  h1 em { color:#ffd166; font-style:normal; }
+  p.lede { font-size:1.15rem; line-height:1.6; color:#e9ddff; max-width:34rem; }
+  button { border:0; border-radius:999px; padding:14px 22px; font:inherit; font-weight:800;
+    background:#ffd166; color:#2a1400; cursor:pointer; box-shadow:0 10px 30px #0008; }
+  button:hover { transform:translateY(-2px); }
+  button:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .phone { margin:auto; width:min(330px,88vw); aspect-ratio:9/19; border:12px solid #0b0714;
+    border-radius:46px; background:linear-gradient(180deg,#241536,#120a20); padding:22px;
+    box-shadow:0 35px 80px #000a, inset 0 0 0 2px #ffffff22; display:flex; flex-direction:column; }
+  .notch { width:42%; height:24px; background:#0b0714; border-radius:0 0 16px 16px; margin:-22px auto 18px; }
+  .status { display:flex; justify-content:space-between; color:#d9c8ff; font-size:.85rem; }
+  .battery { display:flex; align-items:center; gap:8px; color:#ff5964; font-weight:900; }
+  .cell { width:42px; height:18px; border:2px solid #ff5964; border-radius:5px; padding:2px; }
+  .cell i { display:block; width:8%; height:100%; background:#ff5964; border-radius:2px; }
+  .big { font-size:4.6rem; font-weight:950; margin:auto 0 0; color:#ff5964; }
+  .excuse { min-height:9.5rem; font-size:1.28rem; line-height:1.5; font-weight:700; }
+  .hint { color:#bda9e8; font-size:.9rem; }
+  .shake { animation:shake .45s ease; }
+  @keyframes shake { 25%{transform:rotate(-1.2deg)} 75%{transform:rotate(1.2deg)} }
+  @media (prefers-reduced-motion:reduce){ .shake{animation:none} button:hover{transform:none} }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="kicker">A dramatic farewell, in one line</div>
+    <h1>Phone at <em>1%</em>.</h1>
+    <p class="lede">Every phone deserves a final statement. Press the button and let this one spend its last electrons on the most heroic excuse it can afford.</p>
+    <button id="reveal" type="button">Spend the last 1%</button>
+  </section>
+  <section class="phone" id="phone" aria-label="A phone showing one percent battery">
+    <div class="notch"></div>
+    <div class="status"><span>11:59 PM</span><span class="battery">1% <span class="cell"><i></i></span></span></div>
+    <div class="big">1%</div>
+    <p class="excuse" id="excuse" aria-live="polite">Tap the button. I have exactly enough power for one good line.</p>
+    <p class="hint">No chargers were consulted in the making of this excuse.</p>
+  </section>
+</main>
+<script>
+  const line = "I didn't die at 1% \u2014 I heroically conserved just enough power to display this excuse, which is more follow-through than you've shown any charger all week.";
+  const button = document.getElementById('reveal');
+  const excuse = document.getElementById('excuse');
+  const phone = document.getElementById('phone');
+  button.addEventListener('click', () => {
+    excuse.textContent = line;
+    button.textContent = 'That was the whole budget';
+    phone.classList.remove('shake');
+    void phone.offsetWidth;
+    phone.classList.add('shake');
+  });
+</script>
+</body>
+</html>
